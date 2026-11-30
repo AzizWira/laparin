@@ -20,7 +20,7 @@ class OrderStatusTransitionTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
-        $this->SIAP();
+        $this->freezeTime();
     }
 
     public function test_tenant_can_move_an_order_through_the_whole_flow(): void
