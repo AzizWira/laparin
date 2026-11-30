@@ -14,7 +14,7 @@ enum OrderStatus: string
     public function next(): array
     {
         return match ($this) {
-            self::Pending => [self::Diproses, self::Siap, self::Dibatalkan],
+            self::Pending => [self::Diproses, self::Dibatalkan],
             self::Diproses => [self::Siap],
             self::Siap => [self::Selesai],
             self::Selesai, self::Dibatalkan => [],
