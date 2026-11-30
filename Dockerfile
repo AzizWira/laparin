@@ -37,4 +37,3 @@ HEALTHCHECK --interval=8s --timeout=4s --start-period=30s --retries=6 \
     CMD curl --fail --silent --output /dev/null --max-time 3 http://127.0.0.1/health || exit 1
 
 CMD ["laparin-start"]
-RUN app get;
