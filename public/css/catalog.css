@@ -19,6 +19,8 @@
 .site-bar__link, .back-link { color: var(--green); font-weight: 650; text-underline-offset: .2em; }
 .site-bar .button, .manage-row .button { padding-inline: .8rem; }
 .site-content { padding-block: clamp(1.35rem, 3vw, 2.9rem) 4rem; }
+.site-footer { background: var(--catalog-surface); border-top: 1px solid var(--catalog-border); }
+.site-footer__inner { padding-block: 1.1rem; color: var(--catalog-muted); font-size: .875rem; text-align: center; }
 
 .visually-hidden, .skip-link:not(:focus) {
     position: absolute;

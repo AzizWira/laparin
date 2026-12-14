@@ -34,4 +34,9 @@
     <main class="shell site-content" id="konten">
         @yield('page')
     </main>
+    <footer class="site-footer">
+        <div class="shell site-footer__inner">
+            <span>Laparin &middot; PaaS Azure v1.0.1</span>
+        </div>
+    </footer>
 @endsection
