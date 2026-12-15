@@ -14,6 +14,7 @@ return [
     */
 
     'default' => env('FILESYSTEM_DISK', 'local'),
+    'catalog_disk' => env('CATALOG_DISK', 'public'),
 
     /*
     |--------------------------------------------------------------------------
@@ -29,6 +30,13 @@ return [
     */
 
     'disks' => [
+
+        'azure' => [
+            'driver' => 'azure',
+            'account' => env('AZURE_STORAGE_ACCOUNT'),
+            'container' => env('AZURE_STORAGE_CONTAINER', 'menu-images'),
+            'sas_token' => env('AZURE_STORAGE_SAS_TOKEN'),
+        ],
 
         'local' => [
             'driver' => 'local',
