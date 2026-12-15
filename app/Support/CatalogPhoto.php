@@ -16,34 +16,58 @@ final class CatalogPhoto
             return asset($path);
         }
 
-        return route('catalog.photo', ['filename' => basename($path)]);
+        if (str_starts_with($path, 'azure/')) {
+            return AzureBlobStorage::url($path);
+        }
+
+        return route('catalog.photo', [
+            'filename' => basename($path),
+        ]);
     }
 
-    public static function save(?UploadedFile $upload, ?string $previous, Closure $persist): void
-    {
+    public static function save(
+        ?UploadedFile $upload,
+        ?string $previous,
+        Closure $persist
+    ): void {
         if ($upload === null) {
             $persist($previous);
 
             return;
         }
 
-        $disk = Storage::disk('public');
-        $path = $disk->putFile('catalog', $upload);
+        if (config('filesystems.catalog_disk') === 'azure') {
+            $path = AzureBlobStorage::upload($upload);
+        } else {
+            $path = Storage::disk('public')
+                ->putFile('catalog', $upload);
+        }
 
         if ($path === false) {
-            throw new RuntimeException('Foto katalog gagal disimpan.');
+            throw new RuntimeException(
+                'Foto katalog gagal disimpan.'
+            );
         }
 
         try {
             $persist($path);
         } catch (Throwable $exception) {
-            $disk->delete($path);
+            self::delete($path);
 
             throw $exception;
         }
 
-        if ($previous !== null && str_starts_with($previous, 'catalog/')) {
-            $disk->delete($previous);
+        if ($previous !== null && $previous !== $path) {
+            self::delete($previous);
+        }
+    }
+
+    private static function delete(string $path): void
+    {
+        if (str_starts_with($path, 'azure/')) {
+            AzureBlobStorage::delete($path);
+        } elseif (str_starts_with($path, 'catalog/')) {
+            Storage::disk('public')->delete($path);
         }
     }
 }
